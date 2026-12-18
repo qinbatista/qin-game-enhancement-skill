@@ -7,6 +7,39 @@ using UnityEngine.TestTools;
 public sealed class QinStageFxTests
 {
     [Test]
+    public void TargetBanksPreserveAllGameplayCuesAndRejectForeignContent()
+    {
+        var cues = (QinStageFeedback.Cue[])System.Enum.GetValues(typeof(QinStageFeedback.Cue));
+        ArtDirection.Stroke[] strokes = new ArtDirection.Stroke[cues.Length+1];
+        strokes[0] = new ArtDirection.Stroke { cue = "Idle" };
+        for (int i = 0; i < cues.Length; ++i)
+            strokes[i+1] = new ArtDirection.Stroke { cue = cues[i].ToString(), shape = "spark", color = "FEAB21",
+                size = 24, count = 4, seconds = .45f, bend = 11 };
+        QinStageMotion motion = new QinStageMotion { sourceSha = "fixture", direction = new ArtDirection { strokes = strokes } };
+        foreach (string key in new[] { QinStageCueBank.WEB, QinStageCueBank.NATIVE })
+        {
+            string json = QinStageCueBuild.Compile(motion, key);
+            var bank = QinStageCueBank.Decode(json, "fixture", key);
+            Assert.IsFalse(bank.HasCue("Idle"));
+            foreach (var cue in cues) Assert.IsTrue(bank.HasCue(cue.ToString()));
+            Assert.AreEqual(11, bank.strokes[0].bend);
+            Assert.IsNull(QinStageCueBank.Decode(json, "other", key));
+            Assert.IsNull(QinStageCueBank.Decode(json, "fixture", key == QinStageCueBank.WEB ?
+                QinStageCueBank.NATIVE : QinStageCueBank.WEB));
+            Assert.IsNull(QinStageCueBank.Decode(json.Replace("spark", "invalid"), "fixture", key));
+        }
+    }
+
+    [Test]
+    public void DisposedCanvasDoesNotStartAnotherLoad()
+    {
+        QinStageCueBank bank = new QinStageCueBank("fixture");
+        bank.Dispose();
+        bank.Dispose();
+        Assert.IsNull(bank.ForCue("Prize"));
+    }
+
+    [Test]
     public void BrowserAndUnityMustBothSupportExpandedEffects()
     {
         Assert.IsTrue(QinStageFxRuntime.Eligible(1,8192,30));

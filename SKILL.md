@@ -13,6 +13,10 @@ Follow the receiving game's rules, registered workflows and asset permissions fi
 
 For a new image, a reskin or a whole-scene motion pass, use [one-image direction](references/one-image.md) before splitting art. Deliver the source-bound map and verify the full set of approved cues in play. Use this route for “万物动起来” and “哪些要动”. A request to improve an existing hard-to-read action follows the comparison below. Send download, texture and runtime cost work to [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/SKILL.md).
 
+## Design for both targets
+
+For every new or revised effect, [author WebGL and non-WebGL paths together](references/portable-vfx.md). Pair the trigger and timing before implementation. Use local Addressables for deferred effect content, keep an immediately available response, and prove both paths with the same gameplay trace.
+
 ## Find the weak cue
 
 1. Use the supplied gameplay capture or reproduce the action in the permitted game runner. Record the camera, viewport, action, event and frame. For a general request, choose the most consequential unclear moment, such as a wind-up, a hit or a pickup.

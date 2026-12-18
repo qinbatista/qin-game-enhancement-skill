@@ -13,3 +13,5 @@ description: Verify the Qin Game Enhancement workflow, route selection and hando
 | Verify gameplay changes | 2 | Use the receiving game's runner for [native replay](../../SKILL.md#verify-in-play). Compare a block and miss at the same viewport, check reset and report measured costs. Keep these inputs and results with the game. |
 
 Use [one-image direction](../../references/one-image.md) for landmark decisions, portable Canvas templates and playback probes. Run `python -B -m unittest discover -s skills/testing-skill/tests` with Pillow and NumPy. Verify source identity, missing bindings, stable controls, package GUIDs and native replay in the receiver.
+
+For [paired VFX](../../references/portable-vfx.md) run the portable bank tests, then the receiver’s Unity and WebGL suites. Compare normal, missing-bundle and constrained-device traces. Verify the installed launcher with the `vfx` action.

@@ -23,6 +23,13 @@ namespace QinCanvasKit
             [NonSerialized] public Color pigment;
         }
 
+        public bool HasCue(string _cue)
+        {
+            if (strokes != null)
+                foreach (Stroke stroke in strokes) if (stroke.cue == _cue) return true;
+            return false;
+        }
+
         public void Bind()
         {
             foreach (Stroke stroke in strokes) stroke.pigment = QinCanvasHost.Tint(stroke.color);

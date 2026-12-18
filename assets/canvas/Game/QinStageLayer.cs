@@ -15,6 +15,9 @@ namespace QinCanvasKit
         private VertexHelper buffer;
         private QinStageFxRuntime runtime;
         public bool Expanded => !runtime || runtime.Expanded;
+        public ArtDirection SelectCue(string _cue, ArtDirection _preview) =>
+            runtime ? runtime.SelectCue(_cue) : _preview != null && _preview.HasCue(_cue) ? _preview : null;
+
         public int Population(int _count) => runtime ? runtime.Population(_count) : _count;
 
         public static QinStageLayer Create(Transform _parent, string _name, Action<QinStageLayer> _paint)

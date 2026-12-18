@@ -19,7 +19,11 @@ namespace QinCanvasKit
             node.transform.SetParent(_parent,false);
             system = node.AddComponent<ParticleSystem>();
             ParticleSystemRenderer renderer = node.GetComponent<ParticleSystemRenderer>();
-            if (renderer) renderer.enabled = false;
+            if (renderer)
+            {
+                renderer.enabled = false;
+                renderer.sharedMaterial = QinStageMaterials.Particles;
+            }
             system.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);
             system.useAutoRandomSeed = false;
             system.randomSeed = 1107;

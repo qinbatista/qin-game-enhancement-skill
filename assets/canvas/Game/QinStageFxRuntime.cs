@@ -18,6 +18,16 @@ namespace QinCanvasKit
         }
 
         private ArtDirection art;
+        private QinStageCueBank cues;
+
+        public ArtDirection SelectCue(string _cue)
+        {
+            if (!Expanded || Reduced) return null;
+            if (cues != null) return cues.ForCue(_cue);
+            return art != null && art.HasCue(_cue) ? art : null;
+        }
+
+        private void OnDestroy() => cues?.Dispose();
         private string source;
         private int density = 100;
         public bool Reduced { get; set; }
@@ -30,8 +40,10 @@ namespace QinCanvasKit
 
         public void Configure(QinStageMotion _motion)
         {
+            cues?.Dispose();
             art = _motion.direction;
             source = _motion.sourceSha ?? string.Empty;
+            cues = Application.isPlaying && art != null && source.Length > 0 ? new QinStageCueBank(source) : null;
 #if UNITY_WEBGL && !UNITY_EDITOR
             UseParticles("initial");
 #endif

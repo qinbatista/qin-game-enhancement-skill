@@ -14,7 +14,8 @@ namespace QinCanvasKit
             public Vector2 Point, End, Rest;
             public float Started;
             public Transform Coin;
-            public bool Active;
+            public bool Active, Portable;
+            public ArtDirection Bank;
         }
 
         private readonly Event[] events = new Event[64];
@@ -52,14 +53,20 @@ namespace QinCanvasKit
                         events[i] = default;
                     }
             }
-            if (!Layer.Expanded && _kind != Cue.Collect)
+            // Latch this cue at emission. A late download must never replay a hit.
+            ArtDirection selected = picture ? Layer.SelectCue(Names[(int)_kind], direction) : null;
+            bool portable = !Layer.Expanded || (picture && selected == null);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || QIN_CUE_AUDIT
+            if (picture) Debug.Log($"[QinStageFx] event={_kind} route={(portable ? "portable" : "local")}");
+#endif
+            if (portable && _kind != Cue.Collect)
             {
                 if (burst == null) burst = new QinStageParticleBurst(Layer.transform);
                 burst.Emit(_kind,_origin,_kind == Cue.Prize || _kind == Cue.Upgrade ? gold : frost);
             }
             updating = true;
             ResetCoin(events[next]);
-            events[next] = new Event { Active = true, Kind = _kind, Point = _origin, End = _target,
+            events[next] = new Event { Active = true, Bank = selected, Portable = portable, Kind = _kind, Point = _origin, End = _target,
                 Rest = _coin ? (Vector2)_coin.localPosition : default, Started = Time.time, Coin = _coin };
             next = (next + 1) % events.Length;
         }
@@ -89,7 +96,7 @@ namespace QinCanvasKit
             if (Layer.enabled != _enabled) Layer.enabled = _enabled;
             if (!updating) return;
             time = Time.time;
-            burst?.Step(Time.deltaTime,_enabled && !Layer.Expanded);
+            burst?.Step(Time.deltaTime,_enabled);
             updating = burst != null && burst.Alive;
             for (int i = 0; i < events.Length; i++)
             {
@@ -118,7 +125,7 @@ namespace QinCanvasKit
 
         private void Draw(QinStageLayer _layer)
         {
-            if (!_layer.Expanded) burst?.Draw(_layer);
+            burst?.Draw(_layer);
             for (int i = 0; i < events.Length; ++i)
             {
                 Event e = events[i];
@@ -126,15 +133,15 @@ namespace QinCanvasKit
                 float age = time - e.Started - (e.Kind == Cue.Land ? .09f : 0);
                 if (age < 0) continue;
                 Vector2 p = e.Point;
-                if (!_layer.Expanded && e.Kind != Cue.Collect)
+                if (e.Portable && e.Kind != Cue.Collect)
                 {
                     if (age < .45f && (e.Kind == Cue.Pay || e.Kind == Cue.Land || e.Kind == Cue.Prize))
                         Ripple(_layer,p,e.Kind == Cue.Prize ? gold : frost,age/.45f,74);
                     continue;
                 }
-                if (picture && _layer.Expanded)
+                if (e.Bank != null)
                 {
-                    direction?.Paint(_layer, Names[(int)e.Kind], age, p, e.End);
+                    e.Bank.Paint(_layer, Names[(int)e.Kind], age, p, e.End);
                     continue;
                 }
                 switch (e.Kind)
