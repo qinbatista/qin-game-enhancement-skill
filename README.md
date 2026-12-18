@@ -1,6 +1,8 @@
 # Qin Game Enhancement
 
-[Version 1.0.0](VERSION)
+[Version 1.1.0](VERSION)
+
+Git installations [check for updates](scripts/companion_update.py) on first Skill use each local day. Qin Unity and direct Skill use share one check. A new commit on the official `main` advances a clean checkout by fast-forward only. Unchanged or offline installations keep working locally. Set `QIN_SKILLS_OFFLINE=1` to skip checks.
 
 Turn one unclear Unity gameplay moment into a target image and a ranked list of changes. Start with a real frame. A short clip also makes it possible to check anticipation, impact and recovery.
 

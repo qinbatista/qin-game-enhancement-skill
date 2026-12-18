@@ -5,6 +5,8 @@ description: Decide what should move in one image, route animation, shader, VFX,
 
 # Qin Game Enhancement
 
+On first use in a Git installation, run `python3 -IB "scripts/companion_update.py" qin-game-enhancement-skill` relative to this Skill folder. Skip offline, read-only or no-update tasks. Reopen this file on `updated`. Continue locally if unavailable.
+
 Start with one player decision. What should the player notice, when can they act, and how will they know the outcome? A successful block should read differently from taking damage, even in a crowd.
 
 Follow the receiving game's rules, registered workflows and asset permissions first. Use [Qin Unity](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-code-skill/references/global-skill-routing.md#choose-by-task) for the relevant specialist work. Keep captured frames, generation inputs and private findings with the game. A visual review alone authorizes no game edits.
