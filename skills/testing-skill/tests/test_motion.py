@@ -72,6 +72,8 @@ class Motion(unittest.TestCase):
         canvas.verify_passes(fx, {"Canvas", "Particles", "SurfaceLight", "NormalBake"}, bind[-1])
         self.assertTrue((self.root / "Resources/DemoClips/Stage.controller").is_file())
         self.assertTrue((self.root / "Game/DemoPose.cs").is_file())
+        self.assertIn("class Enamel", (self.root / "Game/Enamel.cs").read_text())
+        self.assertIn("DemoFxRuntime", (self.root / "Editor/DemoFxTests.cs").read_text())
         with self.assertRaises(ValueError):
             canvas.install(self.root, *bind)
         with self.assertRaises(ValueError):
