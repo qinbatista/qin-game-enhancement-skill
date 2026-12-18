@@ -1,4 +1,5 @@
 mergeInto(LibraryManager.library, {
+  QinStageFxOnline: function() { return navigator.onLine === false ? 0 : 1; },
   QinStageFxHint: function() { return window.slotFx ? window.slotFx.hint : 0; },
   QinStageFxRequest: function() { if (window.slotFx) window.slotFx.request(); },
   QinStageFxState: function() { return window.slotFx ? window.slotFx.state : -1; },

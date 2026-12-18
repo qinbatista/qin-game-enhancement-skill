@@ -45,3 +45,17 @@ class LocalEvents(unittest.TestCase):
                        dict(strokes=[dict(event, size=0)]), dict(strokes=[dict(event, cue="Idle")])):
             with self.assertRaises(ValueError):
                 fx.verify_bank(motion, dict(bank, **change), "qin.fx.web")
+
+    def test_disconnected_browser_defers_the_first_request(self):
+        import subprocess
+        plugin = Path(__file__).resolve().parents[3]/"assets/canvas/Plugins/WebGL/QinStageFx.jslib"
+        subprocess.run(["node", "-e", """
+const vm = require('node:vm'), assert = require('node:assert/strict')
+const library = {}, browser = {}
+vm.runInNewContext(require('node:fs').readFileSync(process.argv[1],'utf8'),
+  { LibraryManager: {library}, mergeInto: Object.assign, navigator: browser })
+for(const [state, answer] of [[undefined,1],[true,1],[false,0],[true,1]]) {
+  browser.onLine = state
+  assert.equal(library.QinStageFxOnline(), answer)
+}
+""", str(plugin)], check=True)

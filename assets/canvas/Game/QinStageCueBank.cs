@@ -24,6 +24,10 @@ namespace QinCanvasKit
             public ArtDirection.Stroke[] strokes;
         }
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern int QinStageFxOnline();
+#endif
         private readonly string source;
         private ArtDirection bank;
         private bool requested, disposed;
@@ -67,6 +71,10 @@ namespace QinCanvasKit
             if (disposed) return null;
             if (!requested)
             {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                // Remain eligible for the next real cue after a reconnect.
+                if (QinStageFxOnline() == 0) return null;
+#endif
                 requested = true;
                 Debug.Log($"[QinStageFx] address=request key={KEY} cue={_cue}");
                 try
