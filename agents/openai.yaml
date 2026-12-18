@@ -1,4 +1,4 @@
 interface:
   display_name: "Qin Game Enhancement"
   short_description: "Improve Unity gameplay feedback in lit and unlit scenes"
-  default_prompt: "Use $qin-game-enhancement-skill to improve this Unity gameplay moment. Show one enhanced frame and trace the differences to animation, shaders, VFX and lighting."
+  default_prompt: "Use $qin-game-enhancement-skill to improve this Unity gameplay moment. For one image map what should move or stay still, assign real bindings and verify playback. For an existing action compare one enhanced frame."

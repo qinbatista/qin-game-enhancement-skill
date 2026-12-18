@@ -11,3 +11,5 @@ Ask for a gameplay enhancement through [Qin Unity Skills](https://github.com/qin
 From the installed pack, run `python3 -B unity-effects-skill/scripts/enhancement_link.py read` to read the current instructions. Use `lit` or `unlit` for the matching guide. The launcher reads this independent Git repository. The host's image editing tool generates the concept and the receiving game supplies native evidence.
 
 Keep game captures, private assets and scene-specific decisions in the receiving project. This repository contains reusable guidance and examples.
+
+Use [one-image direction](references/one-image.md) for landmark decisions, portable Canvas templates and playback probes. Run `python -B -m unittest discover -s skills/testing-skill/tests` with Pillow and NumPy. Verify source identity, missing bindings, stable controls, package GUIDs and native replay in the receiver.

@@ -1,6 +1,6 @@
 ---
 name: qin-game-enhancement-skill
-description: Improve Unity game feel, playability and visual quality when an action is hard to read or animation, shader, VFX or lighting feedback feels weak. Generate one enhanced target from a gameplay frame, then map the differences to real Unity owners. Supports lit, unlit and mixed scenes. Use the specialist directly for a known single-effect fix, asset compression or frame-time optimization.
+description: Decide what should move in one image, route animation, shader, VFX, lighting and steady regions to real Unity bindings and test their playback. Improve Unity game feel, playability and visual quality when an action is hard to read or animation, shader, VFX or lighting feedback feels weak. Generate one enhanced target from a gameplay frame, then map the differences to real Unity owners. Supports lit, unlit and mixed scenes. Use the specialist directly for a known single-effect fix, asset compression or frame-time optimization.
 ---
 
 # Qin Game Enhancement
@@ -8,6 +8,10 @@ description: Improve Unity game feel, playability and visual quality when an act
 Start with one player decision. What should the player notice, when can they act, and how will they know the outcome? A successful block should read differently from taking damage, even in a crowd.
 
 Follow the receiving game's rules, registered workflows and asset permissions first. Use [Qin Unity](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-code-skill/references/global-skill-routing.md#choose-by-task) for the relevant specialist work. Keep captured frames, generation inputs and private findings with the game. A visual review alone authorizes no game edits.
+
+## Build from one image
+
+For a new image, a reskin or a whole-scene motion pass, use [one-image direction](references/one-image.md) before splitting art. Deliver the source-bound map and verify the full set of approved cues in play. Use this route for “万物动起来” and “哪些要动”. A request to improve an existing hard-to-read action follows the comparison below. Send download, texture and runtime cost work to [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/SKILL.md).
 
 ## Find the weak cue
 

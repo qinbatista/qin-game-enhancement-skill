@@ -8,14 +8,16 @@
   "modules": [
     {
       "id": "enhancement",
-      "summary": "Gameplay cue diagnosis, target image generation and per-draw implementation choices for lit and unlit scenes.",
+      "summary": "Gameplay cue diagnosis, target image generation and per-draw implementation choices for lit and unlit scenes. One-image motion ownership, Canvas implementation and replay probes.",
       "document": "skills/ai-index/enhancement.md",
       "sources": [
         "SKILL.md",
         "references",
         "agents",
         "README.md",
-        "skills/testing-skill"
+        "skills/testing-skill",
+        "assets",
+        "scripts"
       ],
       "dependencies": []
     }
