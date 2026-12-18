@@ -9,6 +9,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import canvas
 import frame_plan
+import visibility
 
 
 class Motion(unittest.TestCase):
@@ -16,6 +17,30 @@ class Motion(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
+
+    def test_motion_is_independent_of_game_symbol_count(self):
+        plan = dict(lighting="Light", sourceSha="test", reduced=False, aurora=True, farSnow=0,
+                    middleSnow=3, nearSnow=10, floatPixels=2, twist=[1, 2], symbolTracks=["a", "b"],
+                    anchors=[dict(role="sky", x=90, y=200, size=25, period=6)])
+        def validate(value):
+            return canvas.validate_motion(value, "test", roles={"sky"}, tracks={"a", "b"},
+                                          count=2, cues={"land"}, surfaces="scene")
+        self.assertEqual(validate(plan), plan)
+        for invalid in (dict(sourceSha="old"), dict(twist=[1]), dict(middleSnow=640),
+                        dict(symbolTracks=["a", "x"]), dict(anchors=[dict(role="other")])):
+            with self.assertRaises(ValueError):
+                validate(dict(plan, **invalid))
+
+    def test_review_beyond_a_slow_turn(self):
+        groups = visibility.frame_groups(True)
+        self.assertEqual(groups["fixed"], ["idle-early","lite"])
+        self.assertEqual(set(visibility.frame_groups(False)), {"fixed","live"})
+        self.assertGreaterEqual((len(groups["resumed"])-1)*visibility.SAMPLING["intervalMs"], 3000)
+        item = {"pixels":128, "changed":0}
+        with self.assertRaises(ValueError):
+            visibility.check(dict(resumed={"sky":item}), {"sky"}, set())
+        with self.assertRaises(ValueError):
+            visibility.check(dict(reduced={"sky":dict(item, changed=1)}), {"sky"}, set())
 
     def test_one_frame(self):
         file = self.root / "test.png"

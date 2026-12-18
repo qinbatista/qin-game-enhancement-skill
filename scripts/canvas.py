@@ -45,6 +45,45 @@ def within(value, low, high):
     return type(value) in (int, float) and low <= value <= high and math.isfinite(value)
 
 
+def validate_motion(plan, source, *, roles, tracks, count, cues, surfaces):
+    if type(count) is not int or count < 0:
+        raise ValueError("Invalid track count")
+    if not isinstance(plan, dict) or plan.get("lighting") not in ("Light", "Unlight", "Unlit"):
+        raise ValueError("lighting 请选择 Light 或 Unlight")
+    seconds = plan.get("snowSeconds", 0)
+    if not within(seconds, 0, 600) or 0 < seconds < 1:
+        raise ValueError("snowSeconds 为 0 或 1 到 600 秒")
+    if not within(plan.get("normalStrength", 1), 0, 2):
+        raise ValueError("normalStrength 需要在 0 到 2 之间")
+    if plan.get("sourceSha", "") != (source or ""):
+        raise ValueError("Motion 与原图摘要不同，请根据当前原画重新定位")
+    if type(plan.get("reduced")) is not bool or type(plan.get("aurora")) is not bool:
+        raise ValueError("reduced 和 aurora 必须是布尔值")
+    counts = [plan.get(k) for k in ("farSnow", "middleSnow", "nearSnow")]
+    if any(type(c) is not int or c < 0 for c in counts) or sum(counts) > 640:
+        raise ValueError("三层粒子需为非负整数，总数不能大于 640")
+    twist = plan.get("twist")
+    if not within(plan.get("floatPixels"), 0, 6) or not isinstance(twist, list) or len(twist) != count or any(
+            not within(angle, -12, 12) for angle in twist):
+        raise ValueError("检查悬浮范围 0–6 和每个部件的摆角 −12° 到 12°")
+    if "symbolTracks" in plan and (not isinstance(plan["symbolTracks"],list) or len(plan["symbolTracks"])!=count or
+            any(k not in tracks for k in plan["symbolTracks"])):
+        raise ValueError("需要 为每个部件绑定一条已注册的动画")
+    anchors = plan.get("anchors")
+    if not isinstance(anchors, list) or len(anchors) > 128:
+        raise ValueError("anchors 应当是最多 128 项的数组")
+    if not source and (anchors or sum(counts) or plan["aurora"]):
+        raise ValueError("环境动效需绑定具体原画")
+    for i, point in enumerate(anchors):
+        if (not isinstance(point, dict) or not isinstance(point.get("role"), str) or point["role"] not in roles
+                or not within(point.get("x"), 0, 1600) or not within(point.get("y"), 0, 900)
+                or not within(point.get("size"), 1, 400) or not within(point.get("period"), .25, 120)):
+            raise ValueError(f"检查动效锚点 anchors[{i}] 的角色、1600×900 坐标、大小和周期")
+    if "direction" in plan:
+        validate_direction(plan["direction"], source, plan["lighting"], cues, surfaces)
+    return plan
+
+
 def verify_passes(folder, roles, shader_root):
     roles.update(p.stem for p in (folder).glob("*.mat"))
     for role in sorted(roles):

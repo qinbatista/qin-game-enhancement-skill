@@ -3,6 +3,18 @@ from PIL import Image, ImageChops
 
 
 
+# Sample slow ambient effects past their turning point. Keep the same regions,
+# per-channel thresholds, fixed poses and full-stop checks for every sample.
+SAMPLING = dict(intervalMs=650, live=6, reduced=3, resumed=6)
+
+
+def frame_groups(reduced):
+    groups = {"fixed":["idle-early","lite"]}
+    for state in (("live", "reduced", "resumed") if reduced else ("live",)):
+        groups[state] = [f"idle-{state}-{i}" for i in range(SAMPLING[state])]
+    return groups
+
+
 def regions(spec, source, lit):
     if spec is None:
         return {"player": [0, 0, 1280, 720]}, {}
