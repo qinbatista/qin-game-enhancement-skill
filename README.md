@@ -1,0 +1,13 @@
+# Qin Game Enhancement
+
+Turn one unclear Unity gameplay moment into a target image and a ranked list of changes. Start with a real frame. A short clip also makes it possible to check anticipation, impact and recovery.
+
+[Open the Skill](SKILL.md) · [Lit example](references/lit.md) · [Unlit example](references/unlit.md) · [Implementation index](SKILL.md#index-the-differences)
+
+## Try it with Qin Unity
+
+Ask for a gameplay enhancement through [Qin Unity Skills](https://github.com/qinbatista/qin-unity-skills). For example, “This shield block looks like a hit. Keep the camera and combat timing. Show one better frame, then trace the changes to the game. The shield is lit and the HUD is unlit.”
+
+From the installed pack, run `python3 -B unity-effects-skill/scripts/enhancement_link.py read` to read the current instructions. Use `lit` or `unlit` for the matching guide. The launcher reads this independent Git repository. The host's image editing tool generates the concept and the receiving game supplies native evidence.
+
+Keep game captures, private assets and scene-specific decisions in the receiving project. This repository contains reusable guidance and examples.

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "repository": "skills/ai-index/repository.md",
+    "structure": "skills/ai-index/structure.md",
+    "verification": "skills/ai-index/verification.md"
+  },
+  "modules": [
+    {
+      "id": "enhancement",
+      "summary": "Gameplay cue diagnosis, target image generation and per-draw implementation choices for lit and unlit scenes.",
+      "document": "skills/ai-index/enhancement.md",
+      "sources": [
+        "SKILL.md",
+        "references",
+        "agents",
+        "README.md",
+        "skills/testing-skill"
+      ],
+      "dependencies": []
+    }
+  ]
+}
