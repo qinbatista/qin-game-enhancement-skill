@@ -1,5 +1,7 @@
 # Decide what moves in one image
 
+Review each state of a multi-screen game, preserving the host inventory and shared art. Define [key and fill lights](dual-light.md) before generation.
+
 Use the supplied original as the target for a new interactive scene. Preserve the full image outside Resources. A new game with a single approved concept needs no extra paint-over. A review of an existing action can still use the [target comparison](../SKILL.md#generate-one-target-frame).
 
 Record [both renderer paths and each local key](portable-vfx.md) for moving landmarks before authoring. Keep stable controls outside these effect groups.

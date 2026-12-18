@@ -9,7 +9,9 @@ Start with one player decision. What should the player notice, when can they act
 
 Follow the receiving game's rules, registered workflows and asset permissions first. Use [Qin Unity](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-code-skill/references/global-skill-routing.md#choose-by-task) for the relevant specialist work. Keep captured frames, generation inputs and private findings with the game. A visual review alone authorizes no game edits.
 
-## Build from one image
+## Inspect each image in the host’s complete set
+
+Use [key and fill lighting](references/dual-light.md) before art generation and when implementing the receiver. Follow the host's full screen inventory and deduplication plan. The frame map reviews one state at a time.
 
 For a new image, a reskin or a whole-scene motion pass, use [one-image direction](references/one-image.md) before splitting art. Deliver the source-bound map and verify the full set of approved cues in play. Use this route for “万物动起来” and “哪些要动”. A request to improve an existing hard-to-read action follows the comparison below. Send download, texture and runtime cost work to [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/SKILL.md).
 

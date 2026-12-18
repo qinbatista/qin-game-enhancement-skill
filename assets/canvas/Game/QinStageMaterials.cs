@@ -18,7 +18,7 @@ namespace QinCanvasKit
 
         public string lighting, sourceSha;
         public ArtDirection direction;
-        public bool aurora, reduced;
+        public bool aurora, reduced, snowOnlyBig;
         public int farSnow, middleSnow, nearSnow;
         public float floatPixels;
         public float snowSeconds, bigWinMultiple;

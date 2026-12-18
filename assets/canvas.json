@@ -5,7 +5,7 @@
   "Editor/QinStageCueBuild.cs.meta": "11363674516e4209a111d7d28bb345a0a2148eb037c5256fe3f548e89844c103",
   "Editor/QinStageFxTests.cs": "e2a5d06a1629e33f556778795e0e764b6abcb6f5d265e6d8b7196d31b9e5bd3a",
   "Editor/QinStageFxTests.cs.meta": "8b63be2b6bef9e239973a128a49c6caa1317f079101e554e92463506eee3be00",
-  "Game/ArtDirection.cs": "7259f842a76f5b839d33f58448edb1c4f17a6c54ea970cdb71349a8a0c2b080d",
+  "Game/ArtDirection.cs": "de2048890e952032e0cbc9785ee990934f8ffccc95846b9a6bbf2c916f110794",
   "Game/ArtDirection.cs.meta": "9c5e6ca1d3239c015b874baf4b5c072f056ab2a657b5234063cfd48081b3db27",
   "Game/Enamel.cs": "9ecd5babc2f0d304a470b3292c5295ee08672bd54dc16676252b85cb8f03b0a5",
   "Game/Enamel.cs.meta": "64212f66c9ca502ab993b8f1493db4ca610e6e8cfde6b5e2760af0a0d048c230",
@@ -17,9 +17,9 @@
   "Game/QinStageFxRuntime.cs.meta": "960765a18803be633b528286cab2244350ec834936de8cad835cb30a3bf059de",
   "Game/QinStageLayer.cs": "a3a9b248b68272da98417a88b3c3eb4f22c7d1d3b4417aab80fec8f23f17d88f",
   "Game/QinStageLayer.cs.meta": "fe8f12ab8257c0e2a88328df56873a1fd0d7f90ec5f2b826ad928c6a43f83b3c",
-  "Game/QinStageLighting.cs": "5dcacab1098ab5f5bc7c844c9dbb5135e801a1b3527e2b22a1f722ba62d5ae9e",
+  "Game/QinStageLighting.cs": "f60df6985b18f7a5c1e4ff3d26a6a57e262db2fc0cc0e468036f0426ed8bdba4",
   "Game/QinStageLighting.cs.meta": "0c8062123d06442de6ba27e10dbb0aa5c5ca9f2bc5d8730f45c4ee970dcf271a",
-  "Game/QinStageMaterials.cs": "c99fbd01b0cb33d725daeb577d1c87cd8460f2818aa510b942fd6606dbd0d184",
+  "Game/QinStageMaterials.cs": "67cd56c5b77527fa38d687f0477e1c2b8381a0c74426acd2f06ce72ab1bfd9b2",
   "Game/QinStageMaterials.cs.meta": "d59e199e5c4077b2aa7dd472b3c7699916cc452fc5ef0557cbf1fcfe3ebe2a31",
   "Game/QinStageParticleBurst.cs": "c58c6c492749f82e55dce5b5c5c9f556ed52d650f7d61ee733efb8bfa3fc82c9",
   "Game/QinStageParticleBurst.cs.meta": "fb6f8f0c0a3ee3d603e226c3936be187eb0fcdd2b83435ab85cdc537ef6a02ff",
@@ -105,6 +105,6 @@
   "Resources/QinStageFx/QinStageGlint.cginc.meta": "a96fb4afb97ccd4449a7cd9d7d17b305c29951c63bd3e801fa254524fb5df76b",
   "Resources/QinStageFx/SurfaceLight.mat": "43a379902c8486c9d94b043baf99e5227ddfbd9508cf83ee89311ae2382680d7",
   "Resources/QinStageFx/SurfaceLight.mat.meta": "12e189b55c2acbe517663e27caa1f5d013221589fa7befd0cad2b3192ab7a147",
-  "Resources/QinStageFx/SurfaceLight.shader": "9a4f080f434c600d2aa87f4b2c281fd61b48d3cddc9608c1b091976aeff09345",
+  "Resources/QinStageFx/SurfaceLight.shader": "fc1d3ea6285b6cea75e1860f38562fa2356a05b006ac33fb8d0f645f9019e634",
   "Resources/QinStageFx/SurfaceLight.shader.meta": "56ba0ca794e1b2e66e5d58c8af3db1a4badfdc48265855b69a41017865198f00"
 }

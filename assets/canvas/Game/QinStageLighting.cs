@@ -10,6 +10,7 @@ namespace QinCanvasKit
     {
         private readonly float _seconds;
         private readonly decimal _big;
+        private readonly bool _onlyBig;
         private float _start, _melt, _delay, _duration;
         public bool Major { get; private set; }
         public float Depth { get; private set; }
@@ -19,13 +20,16 @@ namespace QinCanvasKit
         public SnowCycle(QinStageMotion _motion)
         {
             _seconds = _motion.snowSeconds;
+            _onlyBig = _motion.snowOnlyBig;
             _big = _motion.bigWinMultiple > 0 ? (decimal)_motion.bigWinMultiple : 10m;
         }
 
         public void Award(decimal _payout, decimal _stake, bool _reduced)
         {
             if (_payout <= 0 || _seconds <= 0) return;
-            Major = _stake > 0 && _payout >= _big * _stake;
+            bool major = _stake > 0 && _payout >= _big * _stake;
+            if (_onlyBig && !major) return;
+            Major = major;
             _start = Depth;
             _duration = Major ? 1.18f : .74f;
             _melt = _reduced ? 0 : _duration;
@@ -79,7 +83,11 @@ namespace QinCanvasKit
         public long TextureBytes { get; private set; }
         public int NormalCount => _cache.Count;
         public float Falling => Enabled ? Snow.Fall : 1;
-        public bool HasLamp => _lamp != null;
+        public bool HasLamp => _lamp != null || _paint.Motion.direction?.HasFill == true;
+        // Optional receiving-game response. Shared light materials stay private to this scene.
+        public Action<Material> ApplyResponse { get; set; }
+        public float Deposit { get; set; } = 1;
+        public float AccumulationRate { get; set; } = 1;
 
         public QinStageLighting(Transform _root, QinStageMaterials _materials, QinStageSkin _art, Func<QinStageMotion.Anchor, Vector2> _locate)
         {
@@ -143,7 +151,7 @@ namespace QinCanvasKit
             string id = _source.name;
             bool frame = id == "frame";
             bool character = id == "animation-fox" || id == "animation-tail";
-            int limit = frame ? 768 : character || id == "hud" || _skin == null ? 512 : 256;
+            int limit = frame ? 768 : character || id == "hud" || id.StartsWith("animation-", StringComparison.Ordinal) || _skin == null ? 512 : 256;
             float ratio = Mathf.Min(1, (float)limit / Mathf.Max(_source.width,_source.height));
             int w = Mathf.Max(1, Mathf.RoundToInt(_source.width * ratio));
             int h = Mathf.Max(1, Mathf.RoundToInt(_source.height * ratio));
@@ -168,6 +176,7 @@ namespace QinCanvasKit
                 surface.SetFloat("_KeyLight", art.intensity);
                 surface.SetFloat("_Caustics", art.caustics);
                 surface.SetColor("_KeyTint", QinCanvasHost.Tint(art.keyColor));
+                if (art.HasFill) surface.SetColor("_FillTint", QinCanvasHost.Tint(art.fillColor));
             }
             surface.SetTexture(Normal, map);
             surface.SetFloat("_NormalY", normalY);
@@ -195,7 +204,7 @@ namespace QinCanvasKit
 
         public void Tick(float _time, float _delta)
         {
-            Snow.Step(_delta);
+            Snow.Step(Snow.Pulse > 0 ? _delta : _delta * AccumulationRate);
             if (!Enabled) return;
             Bind();
             float energy = _paint.Glint.GetFloat(Energy);
@@ -207,7 +216,10 @@ namespace QinCanvasKit
                 key = new Vector4((art.keyX-800)/800 + art.sway*Mathf.Sin(t*2*Mathf.PI/art.period),
                     (450-art.keyY)/450, .62f, 0);
             Vector4 lamp = Vector4.zero;
-            if (_lamp != null)
+            if (art != null && art.HasFill)
+                lamp = new Vector4(art.fillX - 800, 450 - art.fillY, art.fillRadius,
+                    art.fillIntensity * (1 + .075f * Mathf.Sin(t*5.21f) + .045f * Mathf.Sin(t*9.07f)));
+            else if (_lamp != null)
             {
                 Vector2 origin = _follow(_lamp);
                 lamp = new Vector4(origin.x, -origin.y, Mathf.Max(360, _lamp.size*4.3f), 1.1f+.15f*Mathf.Sin(t*4.7f));
@@ -222,10 +234,11 @@ namespace QinCanvasKit
                 pass.SetVector(Sun, key);
                 pass.SetVector(Lamp, lamp);
                 pass.SetVector(Thaw, thaw);
-                pass.SetFloat(Depth,Snow.Depth);
+                pass.SetFloat(Depth,Snow.Depth * Mathf.Clamp01(Deposit));
                 pass.SetFloat(Seconds, _time);
                 pass.SetFloat(Energy,energy);
                 pass.SetFloat(Accent,accent);
+                ApplyResponse?.Invoke(pass);
             }
         }
 

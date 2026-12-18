@@ -8,7 +8,7 @@ import re
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 
-def templates(namespace, host, prefix, shader_root):
+def templates(namespace, host, prefix, shader_root, *, response=None):
     """Preserve all Unity GUIDs while resolving the host's existing C# and ShaderLab names."""
     if not all(re.fullmatch(r"[a-zA-Z_]\w*", value) for value in (namespace, host, prefix)):
         raise ValueError("Invalid binding")
@@ -24,12 +24,24 @@ def templates(namespace, host, prefix, shader_root):
         raw = source.read_bytes()
         if hashlib.sha256(raw).hexdigest() != sha:
             raise ValueError(f"Canvas manifest mismatch {source}")
-        yield bind(name), bind(raw.decode())
+        content = bind(raw.decode())
+        if response and name.endswith("/SurfaceLight.shader"):
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*\.cginc", response):
+                raise ValueError("Invalid receiver include")
+            marker = "// QIN_RECEIVER_RESPONSE"
+            if content.count(marker) != 1:
+                raise ValueError("Missing receiver hook")
+            content = content.replace(marker, f'#include "../../Game/{response}"')
+        yield bind(name), content
 
 
-def install(assets, *binding):
+def install(assets, *binding, response=None):
     """Only populate a fresh receiver. A collision never overwrites a game edit."""
-    pending = list(templates(*binding))
+    pending = list(templates(*binding, response=response))
+    if response:
+        include = assets / "Game" / response
+        if not include.is_file() or include.resolve() != include:
+            raise ValueError("Missing or redirected receiver include")
     for name, content in pending:
         target = assets / name
         if target.resolve() != target or target.exists():
@@ -125,6 +137,12 @@ def validate_direction(art, source, lighting, cues, surface_pattern):
     ranges(art, dict(keyX=(0,1600), keyY=(0,900), sway=(0,1), period=(.5,120),
                      intensity=(0,1), caustics=(0,1), titleLift=(0,6)))
     parts = art.get("surfaces")
+    if "fillColor" in art:
+        if lighting != "Light" or not color(art["fillColor"]):
+            raise ValueError("Select Light and a six-digit fill colour")
+        ranges(art, dict(fillX=(0,1600), fillY=(0,900), fillRadius=(80,2400), fillIntensity=(.01,3)))
+        if math.hypot(art["fillX"]-art["keyX"], art["fillY"]-art["keyY"]) < 80:
+            raise ValueError("Separate the two light sources")
     if not color(art.get("keyColor")) or not isinstance(parts,list) or any(
             not isinstance(k,str) or not re.fullmatch(surface_pattern,k)
             for k in parts):

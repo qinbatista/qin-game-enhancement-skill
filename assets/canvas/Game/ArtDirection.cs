@@ -11,6 +11,9 @@ namespace QinCanvasKit
         public string reference, rationale, keyColor;
         public float keyX, keyY, sway, period, intensity, caustics, titleLift;
         public bool symbolGlints;
+        public string fillColor;
+        public float fillX, fillY, fillRadius, fillIntensity;
+        public bool HasFill => !string.IsNullOrEmpty(fillColor) && fillIntensity > 0;
         public string[] surfaces;
         public Stroke[] strokes;
 
