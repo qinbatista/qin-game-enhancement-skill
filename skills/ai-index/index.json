@@ -15,6 +15,7 @@
         "references",
         "agents",
         "README.md",
+        "VERSION",
         "skills/testing-skill",
         "assets",
         "scripts"

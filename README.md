@@ -1,5 +1,7 @@
 # Qin Game Enhancement
 
+[Version 1.0.0](VERSION)
+
 Turn one unclear Unity gameplay moment into a target image and a ranked list of changes. Start with a real frame. A short clip also makes it possible to check anticipation, impact and recovery.
 
 [Open the Skill](SKILL.md) · [Lit example](references/lit.md) · [Unlit example](references/unlit.md) · [Implementation index](SKILL.md#index-the-differences)
