@@ -28,6 +28,34 @@
           "symbol": "check_daily",
           "anchor": "def check_daily(root, name, *, cloned=False):",
           "summary": "Share one check per local day with Qin Unity and preserve local edits."
+        },
+        {
+          "id": "frame-plan",
+          "file": "scripts/frame_plan.py",
+          "symbol": "compile_frame",
+          "anchor": "def compile_frame(image, observations, *, bindings=None, cues=None):",
+          "summary": "Bind reviewed observations to a frame and expose unresolved receiver bindings."
+        },
+        {
+          "id": "canvas-motion",
+          "file": "scripts/canvas.py",
+          "symbol": "validate_motion",
+          "anchor": "def validate_motion(plan, source, *, roles, tracks, count, cues, surfaces):",
+          "summary": "Validate role, track and cue ownership before playback."
+        },
+        {
+          "id": "optional-payload",
+          "file": "scripts/optional_profile.py",
+          "symbol": "separate",
+          "anchor": "def separate(path, *, bank=False, web=True):",
+          "summary": "Isolate optional effects from the startup profile for a WebGL build."
+        },
+        {
+          "id": "visibility",
+          "file": "scripts/visibility.py",
+          "symbol": "check",
+          "anchor": "def check(report, moving, steady):",
+          "summary": "Compare moving and stationary receiver regions during replay."
         }
       ]
     }
